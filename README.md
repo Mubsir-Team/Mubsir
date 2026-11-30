@@ -192,6 +192,32 @@ Two Ground Truth datasets support the final implementation:
 
 Ground Truth is maintained separately from behavioral feature calculations to reduce data leakage risks.
 
+
+
+## Final Outputs and File Locations
+
+The following files represent the final outputs of the adopted User-First Attack Simulation implementation.
+
+| Artifact | File | Description |
+|---|---|---|
+| Injected User-Day | [user_day_injected_counts_r62.parquet](./New_Attack_Simulation/reports/10_Attack_Injection_Pipeline/user_day_injected_counts_r62.parquet) | Complete User-Day dataset after synthetic attack injection. |
+| Final Behavioral Features + y | [behavior_features_r62_ml_final_new.parquet](./New_Attack_Simulation/reports/12_Feature_Engineering_and_Validation/behavior_features_r62_ml_final_new.parquet) | Final machine learning dataset containing 387,162 user-day records and 143 columns, including the binary target. |
+| Behavioral Features Data Dictionary | [feature_dictionary_r62_final.csv](./New_Attack_Simulation/reports/12_Feature_Engineering_and_Validation/feature_dictionary_r62_final.csv) | Definitions and descriptions of the final dataset columns. |
+| User-Day Ground Truth | [ground_truth_user_days_r62.parquet](./New_Attack_Simulation/reports/11_Ground_Truth_and_Quality_Validation/ground_truth_user_days_r62.parquet) | Verified attack records at the user-day level. |
+| Channel-Day Ground Truth | [ground_truth_channel_days_r62.parquet](./New_Attack_Simulation/reports/11_Ground_Truth_and_Quality_Validation/ground_truth_channel_days_r62.parquet) | Channel-specific injection records. |
+| Ground Truth Data Dictionary | [ground_truth_data_dictionary.csv](./New_Attack_Simulation/reports/11_Ground_Truth_and_Quality_Validation/ground_truth_data_dictionary.csv) | Definitions of Ground Truth fields. |
+
+### Recommended Files for Machine Learning
+
+For model development, use:
+
+- [Final Behavioral Features + y](./New_Attack_Simulation/reports/12_Feature_Engineering_and_Validation/behavior_features_r62_ml_final_new.parquet)
+- [Behavioral Features Data Dictionary](./New_Attack_Simulation/reports/12_Feature_Engineering_and_Validation/feature_dictionary_r62_final.csv)
+- [Model Handoff Documentation](./New_Attack_Simulation/README_Model_Handoff.md)
+
+The remaining outputs support traceability, independent validation, and further analysis of the simulated attacks.
+
+
 ## Quality Assurance and Validation
 
 The simulation pipeline includes validation of:
