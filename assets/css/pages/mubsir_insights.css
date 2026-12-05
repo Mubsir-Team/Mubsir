@@ -1,0 +1,87 @@
+/* MUBSIR insight blocks (alerts list, alert details, dashboard, investigation). Uses the existing design tokens. */
+
+/* alerts list with the MUBSIR columns */
+
+.mubsir-alert-table .alert-cell{ font-size: 13px; }
+
+.muted.small, .small.muted{ font-size: 12px; }
+
+.priority-badge{
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+}
+.priority-badge.critical{ background: #FDE8E8; color: #B42318; }
+.priority-badge.high{ background: #FEF3E2; color: #B54708; }
+
+/* channel sequence on the alert page */
+
+
+
+
+
+
+.seq-tag.email{ background: #EAF5FA; color: #0B5A80; }
+.seq-tag.usb{ background: #FEF3E2; color: #8A4B08; }
+.seq-tag.web{ background: #EDF7F1; color: #1F6F43; }
+.seq-tag.above{ border-color: #D94B4B; color: #B42318; }
+
+
+/* two panels side by side */
+
+@media (max-width: 1100px) {  }
+
+/* alert day vs baseline */
+
+
+
+.why-row .above{ color: #B42318; }
+
+
+.detail-item.wide{ grid-column: span 2; }
+
+/* dashboard */
+.run-today{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.run-today-btn{ padding: 9px 18px; }
+.run-today-btn[disabled]{ opacity: .55; cursor: wait; }
+.run-today-status{ font-size: 13px; color: var(--mubsir-ink); max-width: 520px; }
+.run-today-status .error{ color: #B42318; }
+
+
+
+.metrics-grid + .metrics-grid{ margin-top: -6px; }
+
+/* admin overview */
+
+@media (max-width: 1100px) {  }
+
+/* ---- model reasons as rows (alert page + investigation) ---- */
+.factor-rows{ display: flex; flex-direction: column; gap: 2px; }
+.factor-row{ display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 14px; align-items: center;
+              padding: 10px 4px; border-bottom: 1px solid #EEF3F6; }
+.factor-row:last-child{ border-bottom: none; }
+.factor-head{ font-size: 12px; font-weight: 600; color: #6B7C8A; text-transform: uppercase; letter-spacing: .03em;
+               padding-top: 0; }
+.factor-sentence{ font-size: 14px; color: var(--mubsir-ink, #12324A); line-height: 1.35; }
+.factor-bar{ height: 8px; background: #EEF3F6; border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
+.factor-bar-fill{ height: 100%; border-radius: 4px; }
+.factor-bar-fill.raises{ background: #D94B4B; }
+.factor-bar-fill.lowers{ background: #0D9F9A; }
+.factor-tag{ font-size: 12px; font-weight: 600; }
+.factor-tag.raises{ color: #C23B3B; }
+.factor-tag.lowers{ color: #0B807C; }
+
+/* ---- threshold chips (alert page) ---- */
+
+
+.threshold-chip.normal{ background: #E6F5F4; color: #0B807C; }
+.threshold-chip.suspicious{ background: #FFF3E0; color: #B26B00; }
+.threshold-chip.high{ background: #FDECEC; color: #C23B3B; }
+.threshold-chip.critical{ background: #C23B3B; color: #fff; }
+
+/* ---- dashboard priority table: let it size to its content, scroll if the screen is narrow ---- */
+
+.data-table.priority-table{ table-layout: auto; width: 100%; }
+.data-table.priority-table th, .data-table.priority-table td{ width: auto !important; white-space: nowrap; }
+.data-table.priority-table td.factor-cell{ white-space: normal; min-width: 180px; }
+/* Rise / Trend: green = went up, red = went down (as requested) */
+.data-table td.rise-up{ color: #0B807C; font-weight: 700; white-space: nowrap; }
+.data-table td.rise-down{ color: #C23B3B; font-weight: 700; white-space: nowrap; }

@@ -1,0 +1,35 @@
+/* Dashboard-specific priority detection table styling. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Analyst validation messages */
+.analyst-validation-message{
+    min-height: 18px;
+    margin: 9px 0 12px;
+    color: #718993;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.analyst-validation-message.error{
+    color: #C34F4F;
+}
+
+.analyst-validation-message.success{
+    color: #078A79;
+}

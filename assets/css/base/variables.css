@@ -1,0 +1,31 @@
+/* Mubsir design tokens extracted from the original stylesheet. */
+
+:root{
+    --mubsir-navy: #003969;
+    --mubsir-blue: #086FA8;
+    --mubsir-primary: #168AAD;
+    --mubsir-teal: #35B7B0;
+    --mubsir-bg: #F2F7FA;
+    --mubsir-text: #16323F;
+    --mubsir-muted: #718993;
+    --mubsir-border: #DFEAF0;
+    --mubsir-danger: #D94B4B;
+    --mubsir-warning: #D99025;
+}
+
+:root{
+    --mubsir-navy: #073B63;
+    --mubsir-navy-deep: #052B49;
+    --mubsir-blue: #087EAD;
+    --mubsir-cyan: #12B8C7;
+    --mubsir-teal: #0D9F9A;
+    --mubsir-ink: #183746;
+    --mubsir-muted: #718894;
+    --mubsir-page: #F3F7FA;
+    --mubsir-surface: #FFFFFF;
+    --mubsir-border: #E1EAF0;
+    --mubsir-soft-blue: #EAF5FA;
+    --mubsir-shadow: 0 8px 24px rgba(7, 59, 99, 0.055);
+    --mubsir-radius: 16px;
+    --mubsir-radius-sm: 10px;
+}

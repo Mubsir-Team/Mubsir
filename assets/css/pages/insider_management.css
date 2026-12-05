@@ -1,0 +1,358 @@
+/* Insider Management page styling.
+   Shared look comes from panel, field-label, primary-btn, secondary-btn,
+   alert-table* and mubsir-modal*; every rule here is scoped to this page. */
+
+/* ---------- Header ---------- */
+.insider-page-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.insider-page-header .page-title{
+    margin-bottom: 6px;
+}
+
+.insider-page-header .muted, .insider-section-heading .muted{
+    margin: 0;
+    font-size: 13px;
+}
+
+.insider-management-page .primary-btn, .insider-management-page .secondary-btn{
+    min-height: 42px;
+    padding: 0 20px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.insider-management-page button:focus-visible{
+    outline: 2px solid var(--mubsir-blue);
+    outline-offset: 2px;
+}
+
+.insider-management-page button:disabled{
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* ---------- Notifications ---------- */
+.insider-action-message{
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border: 1px solid var(--mubsir-border);
+    border-radius: 10px;
+    background: #F6F9FB;
+    color: #41606E;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.insider-action-message:empty{
+    display: none;
+}
+
+.insider-action-message.success{
+    border-color: #BFE5D0;
+    background: #EAF8F0;
+    color: #166B41;
+}
+
+.insider-action-message.error{
+    border-color: #F1C9CB;
+    background: #FDF0F0;
+    color: #A32D36;
+}
+
+.insider-action-message.info{
+    border-color: #C8DFEA;
+    background: var(--mubsir-soft-blue);
+    color: #1C587A;
+}
+
+/* ---------- Sections ---------- */
+.insider-section-heading{
+    margin-bottom: 20px;
+}
+
+.insider-section-heading h2, .insider-directory-heading h2{
+    margin: 0;
+    color: var(--mubsir-navy);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.insider-section-heading h2{
+    margin-bottom: 5px;
+}
+
+/* ---------- Fields ---------- */
+.insider-filters-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px 18px;
+    align-items: start;
+}
+
+.insider-field{
+    min-width: 0;
+    text-align: left;
+}
+
+.insider-field .field-label{
+    margin-bottom: 7px;
+}
+
+.insider-field .insider-text-input, .insider-field .insider-dropdown{
+    width: 100%;
+    height: 42px;
+    min-height: 42px;
+    border: 1px solid #D8E4EA;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: var(--mubsir-ink);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.insider-field input.insider-text-input, .insider-field .insider-text-input input{
+    padding: 0 13px;
+}
+
+.insider-field .insider-text-input:focus-within, .insider-field input.insider-text-input:focus, .insider-field .insider-dropdown:focus{
+    border-color: var(--mubsir-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(8, 126, 173, 0.11);
+}
+
+.insider-field-hint{
+    margin-top: 5px;
+    color: #6F8792;
+    font-size: 11px;
+}
+
+.insider-field-error{
+    margin-top: 5px;
+    color: #B3323C;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.insider-field-error:empty{
+    display: none;
+}
+
+.insider-filter-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #EDF2F5;
+}
+
+/* ---------- Directory ---------- */
+.insider-directory-heading{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.insider-count{
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--mubsir-soft-blue);
+    color: #1C587A;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.insider-count:empty{
+    display: none;
+}
+
+.insider-table-wrap{
+    margin-top: 18px;
+    border: 1px solid #E3ECEF;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.insider-empty{
+    padding: 38px 18px;
+    color: var(--mubsir-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.insider-empty:empty{
+    display: none;
+}
+
+/* Tall enough for the first 15 records; longer results scroll inside. */
+#insider-table .dash-spreadsheet-inner{
+    max-height: 890px !important;
+}
+
+/* No records: show the empty-state text instead of an empty table. */
+.insider-table-container:has(+ .insider-empty:not(:empty)){
+    display: none;
+}
+
+/* DataTable sets inline styles, hence !important. */
+#insider-table .dash-spreadsheet-inner th, #insider-table .dash-spreadsheet-inner td{
+    padding: 0 12px !important;
+    border-right: 0 !important;
+    border-left: 0 !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+}
+
+#insider-table .dash-spreadsheet-inner th{
+    height: 44px !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid #E3ECEF !important;
+    background: #F6F9FA !important;
+    color: #657F8C !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.55px;
+}
+
+#insider-table .dash-spreadsheet-inner td{
+    border-top: 0 !important;
+    border-bottom: 1px solid #EDF2F4 !important;
+    font-size: 13px !important;
+}
+
+#insider-table td[data-dash-column="full_name"]{
+    font-weight: 600;
+}
+
+#insider-table tr:hover td{
+    background: #F7FBFD !important;
+}
+
+#insider-table td.focused, #insider-table td.cell--selected{
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Status badge and action button ----------
+   <strong> is Active / Activate (green), <em> is Inactive / Deactivate (red).
+   The label is always shown, so colour is never the only indicator. */
+#insider-table td .dash-cell-value.cell-markdown, #insider-table td .cell-markdown{
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+#insider-table td .cell-markdown p{
+    margin: 0;
+}
+
+#insider-table td .cell-markdown strong, #insider-table td .cell-markdown em{
+    display: inline-block;
+    border: 1px solid;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+#insider-table td .cell-markdown strong{
+    border-color: #BFE5D0;
+    background: #E6F7ED;
+    color: #166B41;
+}
+
+#insider-table td .cell-markdown em{
+    border-color: #F3C7CA;
+    background: #FDECEC;
+    color: #A32D36;
+}
+
+#insider-table td[data-dash-column="account_status"] strong, #insider-table td[data-dash-column="account_status"] em{
+    padding: 3px 12px;
+    border-radius: 999px;
+}
+
+#insider-table td[data-dash-column="action"]{
+    cursor: pointer;
+}
+
+#insider-table td[data-dash-column="action"] strong, #insider-table td[data-dash-column="action"] em{
+    width: 96px;
+    padding: 6px 0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#insider-table td[data-dash-column="action"]:not(:hover) strong, #insider-table td[data-dash-column="action"]:not(:hover) em{
+    background: #FFFFFF;
+}
+
+/* A sub-pixel difference would otherwise show a scrollbar for short results. */
+#insider-table .dash-fixed-content{
+    overflow-x: visible;
+    overflow-y: clip;
+}
+
+/* ---------- Dialogs ---------- */
+.mubsir-modal-confirm-btn.insider-confirm-activate{
+    border-color: #1B7F4D;
+    background: #1B7F4D;
+}
+
+.mubsir-modal-confirm-btn.insider-confirm-activate:hover{
+    border-color: #14633B;
+    background: #14633B;
+}
+
+.insider-add-dialog{
+    max-width: 500px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    text-align: left;
+}
+
+.insider-add-dialog .mubsir-modal-title{
+    margin-bottom: 4px;
+}
+
+.insider-add-dialog .mubsir-modal-message{
+    font-size: 13px;
+}
+
+.insider-add-fields{
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.insider-add-dialog .insider-action-message{
+    margin: 18px 0 0;
+}
+
+.insider-add-dialog .mubsir-modal-actions{
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+    .insider-page-header, .insider-filter-actions{
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

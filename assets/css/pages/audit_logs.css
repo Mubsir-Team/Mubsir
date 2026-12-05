@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Audit Logs page
+   Look & feel comes from the shared classes used by the other admin pages
+   (admin-page, page-title, muted, panel, field-label, primary-btn,
+   alert-table*, status-badge). This file only adds the layout that is
+   specific to this page.
+   ========================================================================== */
+
+/* ---------- Header ---------- */
+.audit-logs-page .audit-page-header{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.audit-logs-page .audit-page-header .page-title{
+    margin-bottom: 4px;
+}
+
+.audit-logs-page .audit-refresh-btn{
+    white-space: nowrap;
+}
+
+/* ---------- Sections ---------- */
+.audit-logs-page .audit-logs-panel{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.audit-logs-page .audit-section-heading h2, .audit-logs-page .audit-records-heading h3{
+    margin: 0 0 4px;
+}
+
+.audit-logs-page .audit-section-heading p, .audit-logs-page .audit-records-heading p{
+    margin: 0;
+}
+
+.audit-logs-page .audit-filters-section{
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e3e8f0;
+}
+
+/* ---------- Filters ---------- */
+.audit-logs-page .audit-filters-top{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+}
+
+.audit-logs-page .audit-date-field{
+    flex: 0 1 330px;
+}
+
+.audit-logs-page .audit-date-field > div{
+    width: 100%;
+}
+
+.audit-logs-page .audit-filters-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
+    gap: 14px 16px;
+    margin-top: 16px;
+}
+
+.audit-logs-page .audit-filter-field{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.audit-logs-page .audit-text-input{
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #ccd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.audit-logs-page .audit-text-input .dash-input-element{
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+}
+
+.audit-logs-page .audit-text-input:focus-within, .audit-logs-page .audit-text-input:focus{
+    outline: none;
+    border-color: #21477f;
+    box-shadow: 0 0 0 3px rgba(33, 71, 127, 0.12);
+}
+
+.audit-logs-page .audit-date-range .DateRangePickerInput{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 1px solid #ccd5e1;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.audit-logs-page .audit-date-range .DateInput{
+    flex: 1;
+}
+
+.audit-logs-page .audit-date-range .DateInput_input{
+    height: 36px;
+    font-size: 14px;
+    padding: 0 12px;
+}
+
+.audit-logs-page .audit-filter-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.audit-logs-page .audit-secondary-btn{
+    padding: 9px 16px;
+    border: 1px solid #ccd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #27364d;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.audit-logs-page .audit-secondary-btn:hover:not(:disabled){
+    background: #f1f4f9;
+}
+
+.audit-logs-page .audit-secondary-btn:disabled{
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------- Messages ---------- */
+.audit-logs-page .audit-message:empty{
+    display: none;
+}
+
+.audit-logs-page .audit-message.error{
+    padding: 10px 14px;
+    border: 1px solid #f3c2c2;
+    border-radius: 6px;
+    background: #fdf1f1;
+    color: #a12626;
+}
+
+/* ---------- Table ---------- */
+.audit-logs-page .audit-table-scroll{
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.audit-logs-page .audit-logs-table{
+    min-width: 0;
+}
+
+.audit-logs-page .audit-logs-table .alert-table-header, .audit-logs-page .audit-logs-table .alert-table-row{
+    display: grid;
+    grid-template-columns:
+        44px                     /* Log ID     */
+        80px                     /* Time       */
+        minmax(84px, 0.8fr)      /* Who        */
+        160px                    /* Category   */
+        minmax(118px, 1.1fr)     /* Activity   */
+        70px                     /* Result     */
+        minmax(108px, 1fr)       /* Target     */
+        minmax(150px, 2fr)       /* Details    */
+        108px;                   /* IP address */
+    column-gap: 12px;
+    align-items: center;
+}
+
+/* Every value is shown in full: long text continues on the next line. */
+.audit-logs-page .audit-logs-table .alert-cell{
+    min-width: 0;
+    padding: 10px 0;
+    line-height: 1.45;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.audit-logs-page .audit-cell-activity{
+    font-weight: 600;
+}
+
+.audit-logs-page .audit-cell-id, .audit-logs-page .audit-cell-time, .audit-logs-page .audit-cell-mono{
+    font-variant-numeric: tabular-nums;
+}
+
+.audit-logs-page .audit-cell-mono{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+}
+
+/* ---------- Result: calm green and calm red ---------- */
+.audit-result{
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.audit-result.success{ background: #E8F5EE; color: #2E7D57; }
+.audit-result.failure{ background: #FBECEC; color: #B2504C; }
+
+.audit-logs-page .audit-cell-nobody{ color: #6B818C; }
+
+/* ---------- Category badges ---------- */
+.audit-category-badge{
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    background: #eef1f6;
+    color: #34435b;
+}
+
+/* One colour per category. These classes are built at runtime in
+   audit_logs_page.category_badge() (f"audit-category-{code}"), so a static
+   CSS-usage scan cannot see them: do not remove them as "unused". */
+.audit-category-authentication      { background: #e8effc; color: #1f4f9c; }
+.audit-category-access-control      { background: #fdecec; color: #a12626; }
+.audit-category-user-management     { background: #f1ebfb; color: #5b3496; }
+.audit-category-insider-management  { background: #fdf3e4; color: #8a5300; }
+.audit-category-alert-management    { background: #fff0e8; color: #b0430f; }
+.audit-category-system              { background: #eef1f6; color: #34435b; }
+
+/* ---------- Pager ---------- */
+.audit-logs-page .audit-pager{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .audit-logs-page .audit-filters-grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .audit-logs-page .audit-filters-grid{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .audit-logs-page .audit-page-header{
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+/* Narrow screens: the table scrolls instead of squeezing its columns. */
+@media (max-width: 1100px) {
+    .audit-logs-page .audit-logs-table{
+        min-width: 980px;
+    }
+}
+
+
+/* Search validation appears directly beneath the Audit Logs search field. */
+.audit-logs-page .audit-field-error{
+    margin-top: 5px;
+    color: #B3323C;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.audit-logs-page .audit-field-error:empty{
+    display: none;
+}

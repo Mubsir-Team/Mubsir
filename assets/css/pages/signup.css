@@ -1,0 +1,61 @@
+/* Registration: password strength and requirements. */
+
+.password-feedback{ margin: 0 0 16px; }
+
+.password-strength-track{
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #E7EEF2;
+}
+
+.password-strength-bar{
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    transition: width .2s ease, background-color .2s ease;
+}
+
+.password-character-info{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+    color: #5F7682;
+    font-size: 12px;
+}
+
+.password-character-count{
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.password-character-count.valid{ color: #0B7F7B; }
+
+.password-requirements{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #F4F8FA;
+    text-align: left;
+}
+
+.password-requirement{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #5F7682;
+    font-size: 12.5px;
+}
+
+.password-requirement.met{ color: #1E6B45; font-weight: 600; }
+
+.password-requirement-mark{ width: 14px; text-align: center; }
+
+@media (max-width: 520px) {
+    .password-requirements{ grid-template-columns: minmax(0, 1fr); }
+}

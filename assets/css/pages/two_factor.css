@@ -1,0 +1,41 @@
+/* Authenticator setup: QR code, key and first code. */
+
+.auth-setup:not(:empty){
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--mubsir-border);
+}
+
+.auth-step-title{
+    margin: 0;
+    color: var(--mubsir-navy);
+    font-size: 17px;
+}
+
+.auth-setup .auth-subtitle{ margin: 4px 0 14px; }
+
+.auth-qr{
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 16px;
+    padding: 8px;
+    border: 1px solid var(--mubsir-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
+.auth-secret{
+    display: block;
+    margin: 0 0 18px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--mubsir-soft-blue);
+    color: var(--mubsir-navy);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.auth-setup .field{ margin-bottom: 12px; }

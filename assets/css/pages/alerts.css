@@ -1,0 +1,503 @@
+/* Alerts list, alert detail and analyst review styling. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.review-status{
+    width: fit-content;
+
+    padding: 5px 10px;
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 600;
+    
+}
+
+.review-status.new{
+    color: #B33A3A;
+    background: #FFF0F0;
+}
+
+.review-status.under-review{
+    color: #A66A00;
+    background: #FFF7E6;
+}
+
+.review-status.reviewed{
+    color: #007C6B;
+    background: #EAF8F5;
+}
+
+.alert-row .small-btn{
+    display: block;
+
+    padding: 10px 14px;
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    border-radius: 9px;
+}
+
+
+
+.alert-detail-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin: 18px 0 24px;
+}
+
+.alert-detail-header .page-title{
+    margin: 5px 0 7px;
+}
+
+.alert-detail-id{
+    font-size: 13px;
+    font-weight: 600;
+    color: #168AAD;
+}
+
+.alert-detail-meta{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: #718993;
+    font-size: 14px;
+}
+
+.detail-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 18px;
+}
+
+.detail-item{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-label{
+    font-size: 12px;
+    font-weight: 500;
+    color: #8297A1;
+}
+
+.detail-item strong{
+    font-size: 14px;
+    font-weight: 600;
+    color: #16323F;
+}
+
+.ai-explanation{
+    margin: 14px 0 22px;
+    line-height: 1.7;
+    color: #405E69;
+}
+
+.review-field{
+    margin-top: 20px;
+}
+
+.review-options{
+    margin-top: 10px;
+}
+
+.review-options label{
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #274753;
+}
+
+.review-options input{
+    margin-right: 8px;
+}
+
+.review-record{
+    margin-top: 22px;
+}
+
+.review-record-note{
+    margin-top: 7px;
+    line-height: 1.6;
+    color: #405E69;
+}
+
+.prediction-cell{
+    color: #C94F4F;
+    font-weight: 500;
+}
+
+.channels-cell, .detected-cell{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.alert-action-cell{
+    text-align: right;
+}
+
+.alert-filter-row{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    align-items: center;
+}
+
+.alert-filter-row > *{
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .alert-filter-row{
+            grid-template-columns: 1fr;
+        }
+}
+
+.alert-filter-controls{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+    width: 100%;
+}
+
+/* Analyst validation messages */
+.analyst-validation-message{
+    min-height: 18px;
+    margin: 9px 0 12px;
+    color: #718993;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.analyst-validation-message.error{
+    color: #C34F4F;
+}
+
+.analyst-validation-message.success{
+    color: #078A79;
+}
+
+
+
+/* Alert Details - Claude-inspired layout */
+
+
+
+
+.alert-header-toolbar .alert-action-buttons{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-left: auto;
+}
+
+
+
+
+
+.alert-header-identity .page-title{
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.alert-why .factor-row{
+    padding: 13px 0;
+}
+
+.alert-why .factor-sentence{
+    line-height: 1.6;
+}
+
+
+
+
+
+.alert-compare-channel.first{
+    border-top: 0;
+}
+
+
+
+
+
+
+
+.alert-compare-verdict.normal{
+    background: #E3F5F3;
+    color: #08706C;
+}
+
+.alert-compare-verdict.over{
+    background: #FDEAEA;
+    color: #B02B2B;
+}
+
+.alert-compare-verdict.neutral{
+    background: #EDF2F5;
+    color: #3F5866;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.alert-compare-summary .detail-item{
+    min-width: 0;
+}
+
+.alert-compare-summary .detail-item strong{
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+@media (max-width: 850px) {
+    
+}
+
+@media (max-width: 600px) {
+    
+
+    
+
+    
+
+    
+
+    .alert-header-identity .page-title{
+        font-size: 21px;
+    }
+
+    
+
+    
+}
+
+
+
+/* Alert Details layout corrections */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 850px) {
+    
+}
+
+@media (max-width: 600px) {
+    
+
+    
+}
+
+
+
+/* Claude original-style reason card */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+    
+}
+
+
+/* Alert Details: one-line header, wide channel sequence, reasons with the bar next to the text */
+.analyst .dtl-back{ display: inline-block; margin: 0 0 10px; }
+.analyst .panel.dtl-bar{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 20px; margin: 0 0 16px;
+    background: linear-gradient(90deg, #E3F1F8 0%, #F4FAFC 55%, #FFFFFF 100%); border-color: #CBE1EC;
+    box-shadow: inset 4px 0 0 #087EAD, 0 4px 14px rgba(7, 59, 99, .06); }
+.dtl-bar .dtl-id{ font-size: 14px; font-weight: 700; color: #073B63; }
+.dtl-bar .dtl-name{ font-size: 15px; color: #073B63; overflow-wrap: anywhere; }
+.dtl-bar .dtl-date{ font-size: 13.5px; color: #476A7B; }
+.dtl-bar .priority-badge, .dtl-bar .review-status{ padding: 5px 12px; font-size: 12.5px; }
+.dtl-bar .alert-action-buttons{ margin-left: auto; }
+.analyst .panel.dtl-card{ margin: 0 0 16px; }
+.analyst .panel.dtl-card > .card-title{ margin-bottom: 2px; }
+.dtl-score{ font-size: 17px; color: #C93A3A; }
+.dtl-reasons{ display: table; width: 100%; }
+.dtl-reason, .dtl-reason-head{ display: table-row; }
+.dtl-reason > div, .dtl-reason-head > div{ display: table-cell; vertical-align: middle; }
+.dtl-reason > div{ padding: 11px 0; border-top: 1px solid #E1EAEF; }
+.dtl-reason.first > div{ border-top: 0; }
+.dtl-reason .dtl-reason-text{ width: 1%; padding-right: 26px; font-size: 14px; white-space: nowrap; color: #16323F; }
+.dtl-reason-head > div{ padding: 8px 0 0; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.dtl-reason-head.next > div{ padding-top: 16px; }
+.dtl-strength{ margin-bottom: 5px; font-size: 12.5px; font-weight: 700; }
+.dtl-strength.raises{ color: #C93A3A; }
+.dtl-strength.lowers{ color: #0B7F7B; }
+.dtl-track{ height: 7px; border-radius: 5px; background: #EDF2F5; overflow: hidden; }
+.dtl-fill{ height: 100%; border-radius: 5px; }
+.dtl-fill.raises{ background: #C93A3A; }
+.dtl-fill.lowers{ background: #0B7F7B; }
+@media (max-width: 1000px) {
+    .dtl-reason .dtl-reason-text{ width: 46%; white-space: normal; }
+    .dtl-reason-head > div{ white-space: normal; }
+}
+.kpi-grid.three{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .kpi-grid.three{ grid-template-columns: 1fr; } }
+
+
+/* Shared alert context card: identical across Details, Investigation and Assessment. */
+.analyst .panel.alert-context-card{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px 14px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 10px 0 16px;
+    padding: 11px 16px;
+    border: 1px solid #D4E4EC;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #EAF5FA 0%, #F7FBFD 58%, #FFFFFF 100%);
+    box-shadow: inset 4px 0 0 #087EAD, 0 3px 12px rgba(7, 59, 99, .05);
+}
+.alert-context-card .alert-context-score{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border: 1px solid #E8D9D9;
+    border-radius: 999px;
+    background: #FFFFFF;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.alert-context-card .alert-context-score strong{
+    font-size: 14px;
+}
+.alert-context-card .dtl-name{
+    min-width: 120px;
+    font-size: 13px;
+}
+.alert-context-card .dtl-date{
+    font-size: 12px;
+    white-space: nowrap;
+}
+.alert-context-card .alert-action-buttons{
+    margin-left: auto;
+}
+.assessment-evidence-note{
+    margin: 0 0 12px;
+    padding: 9px 12px;
+    border-left: 3px solid #D99025;
+    border-radius: 6px;
+    background: #FFF9EC;
+    color: #76551C;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+@media (max-width: 720px) {
+    .analyst .panel.alert-context-card{
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .alert-context-card .alert-action-buttons{
+        width: 100%;
+        margin-left: 0;
+    }
+}

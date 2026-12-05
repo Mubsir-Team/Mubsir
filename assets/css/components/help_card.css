@@ -1,0 +1,82 @@
+/* The "?" of a card and the mini page it opens (components/help_card.py). No script: <details> opens and closes it.
+   Open: the summary covers the screen with a dark background, so a click anywhere outside the page closes it. */
+
+.panel:has(> .card-title), .panel:has(> .panel-header .card-title){ position: relative; }
+.card-title{ display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-title > h3{ min-width: 0; }
+.panel-header .card-title{ width: 100%; }
+.panel .card-title h3{ margin: 0; }
+.panel > .card-title{ margin-bottom: 12px; }
+.metric-card > .help-card{ position: absolute; top: 10px; right: 10px; }
+/* a transformed card would trap the mini page inside it */
+.metric-card:has(> .help-card), .metric-card:has(> .help-card):hover{ transform: none; }
+.metric-card:has(> .help-card) .metric-label{ padding-right: 26px; }
+.panel.details-block:has(> .card-title){ position: relative; }
+
+.help-summary{ list-style: none; cursor: pointer; width: 24px; height: 24px; }
+.help-summary::-webkit-details-marker{ display: none; }
+.help-mark{
+    display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid #BBD8E6; background: #FFFFFF; color: var(--mubsir-blue); font-size: 13px; font-weight: 700; line-height: 1;
+}
+.help-summary:hover .help-mark{ background: var(--mubsir-blue); border-color: var(--mubsir-blue); color: #FFFFFF; }
+.help-summary:focus-visible{ outline: 2px solid var(--mubsir-blue); outline-offset: 2px; border-radius: 50%; }
+.help-page{ display: none; }
+
+.help-card[open] > .help-summary::before{
+    content: ""; position: fixed; inset: 0; z-index: 10000; background: rgba(7, 34, 56, .45); cursor: default;
+}
+.help-card[open] > .help-summary::after{
+    content: "×"; position: fixed; z-index: 10002; top: calc(6vh + 12px); left: calc(50% + min(340px, 46vw) - 48px);
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: #EEF3F6; color: var(--mubsir-navy); font-size: 22px; line-height: 1; cursor: pointer;
+}
+.help-card[open] > .help-page{
+    display: block; position: fixed; z-index: 10001; top: 6vh; left: calc(50% - min(340px, 46vw));
+    box-sizing: border-box; width: min(680px, 92vw); max-height: 88vh; overflow-y: auto; padding: 26px 28px 28px;
+    background: #FFFFFF; border-radius: 14px; box-shadow: 0 24px 70px rgba(7, 34, 56, .35);
+    text-align: left; color: var(--mubsir-ink); font-size: 14px; line-height: 1.55; font-weight: 400; cursor: default;
+    white-space: normal; letter-spacing: normal; text-transform: none;
+}
+.help-title{ padding-right: 44px; font-size: 20px; font-weight: 700; color: var(--mubsir-navy); line-height: 1.3; }
+.help-what{ margin: 8px 0 18px; font-size: 15px; }
+.help-label{ margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mubsir-blue); }
+.help-picture{ margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--mubsir-border); border-radius: 10px;
+                background: #F7FAFC; overflow-x: auto; }
+.help-picture ul{ margin: 0; padding-left: 18px; }
+.help-read{ display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 0; margin: 0 0 18px; }
+.help-read dt, .help-read dd{ margin: 0; padding: 7px 0; border-top: 1px solid #EEF3F6; }
+.help-read dt{ padding-right: 14px; font-weight: 600; color: var(--mubsir-navy); }
+.help-next p{ margin: 0; }
+
+.help-next{ padding: 12px 16px; border-radius: 10px; background: var(--mubsir-soft-blue); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+    .help-card[open] > .help-page{ padding: 20px 16px; }
+    .help-read{ grid-template-columns: 1fr; }
+    .help-read dd{ border-top: 0; padding-top: 0; }
+}
+
+/* cards without a title line */
+.panel:has(> .corner-help){ position: relative; padding-right: 60px; }
+
+.corner-help:has(> .help-card[open]){ z-index: auto; }
+.title-actions{ display: flex; align-items: center; gap: 14px; }
+.help-now{ margin: 10px 0 0 !important; padding-left: 18px; line-height: 1.6; }
+.help-now:first-child{ margin-top: 0 !important; }
+.help-picture .risk-keys{ margin-bottom: 0; }
