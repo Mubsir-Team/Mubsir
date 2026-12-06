@@ -1,4 +1,4 @@
-# Mubsir Security Requirements Verification
+# Mubsir — Security Requirements Verification
 
 ## 1. Overview
 
@@ -42,7 +42,7 @@ The document complements Section 7.3 and Appendix E of the project report. It co
 
 ## 3. Detailed verification
 
-### SR-01 Protection of Sensitive Stored Data
+### SR-01 — Protection of Sensitive Stored Data
 
 **Objective:** Verify protection of sensitive stored data using approved encryption mechanisms.
 
@@ -130,7 +130,7 @@ else:
 
 **Result: Pass.**
 
-### SR-02 Role-Based Access Control (RBAC)
+### SR-02 — Role-Based Access Control (RBAC)
 
 **Objective:** Verify that access to system functionality is restricted according to Security Analyst and Administrator permissions.
 
@@ -179,7 +179,7 @@ Application RBAC and PostgreSQL roles are separate control layers. Database role
 
 **Result: Pass.**
 
-### SR-03 ML Model Integrity
+### SR-03 — ML Model Integrity
 
 **Objective:** Verify that trained model artifacts are protected against unauthorized modification and that integrity is checked before deployment or use.
 
@@ -231,7 +231,7 @@ The altered file should fail verification. In a separate test harness, invoke th
 
 **Result: Pass.**
 
-### SR-04 Authentication and Mandatory Two-Factor Authentication
+### SR-04 — Authentication and Mandatory Two-Factor Authentication
 
 **Objective:** Verify successful user authentication and mandatory 2FA for Security Analysts and Administrators.
 
@@ -263,7 +263,7 @@ Use Burp Suite to inspect the actual captured requests and responses; applicatio
 
 **Result: Pass.**
 
-### SR-05 Dedicated Service Identities and Least Privilege
+### SR-05 — Dedicated Service Identities and Least Privilege
 
 **Objective:** Verify the use of dedicated service identities and enforcement of least-privilege permissions.
 
@@ -326,7 +326,7 @@ Repeat for the model identity. A session-authorization simulation checks privile
 
 **Result: Pass.**
 
-### SR-06 Security Audit Logging and Log Protection
+### SR-06 — Security Audit Logging and Log Protection
 
 **Objective:** Verify security audit logging and protection against unauthorized modification and deletion.
 
@@ -376,7 +376,7 @@ Run these blocks in an interactive authorized administrator session, separately 
 
 **Result: Pass.**
 
-### SR-07 Rate Limiting
+### SR-07 — Rate Limiting
 
 **Objective:** Verify enforcement of rate limiting against excessive requests to protected system services.
 
@@ -416,7 +416,7 @@ Do not publish raw log lines; summarize status codes and redact client informati
 
 **Result: Pass (verified Nginx scope; additional end-to-end validation recommended).**
 
-### SR-08 Account Lockout
+### SR-08 — Account Lockout
 
 **Objective:** Verify account lockout after five consecutive failed login attempts and enforcement of the lockout duration.
 
@@ -446,7 +446,7 @@ The optional query is a supplemental reproduction check, not a replacement for t
 
 **Result: Pass.**
 
-### SR-09 Encryption of Data in Transit
+### SR-09 — Encryption of Data in Transit
 
 **Objective:** Verify protection of sensitive data in transit using TLS 1.3, with TLS 1.2 permitted where compatibility is required.
 
@@ -523,7 +523,7 @@ An empty result means no matching connection was active at the time; it is not e
 
 **Result: Pass.**
 
-### SR-10 Protection of Activity Logs, Behavioral Data and Detection Results
+### SR-10 — Protection of Activity Logs, Behavioral Data and Detection Results
 
 **Objective:** Verify protection of activity logs, behavioral records, model-development datasets, ground-truth labels, and historical detection results against unauthorized modification or deletion.
 
@@ -586,7 +586,7 @@ This is applicable only if the release provides such a manifest in the expected 
 
 **Result: Pass (reported; coverage limitation noted).**
 
-### SR-11 Detection of Ingestion or Processing Failures and Controlled Recovery
+### SR-11 — Detection of Ingestion or Processing Failures and Controlled Recovery
 
 **Objective:** Verify detection and reporting of log ingestion or processing failures and support for controlled recovery.
 
@@ -598,7 +598,7 @@ This is applicable only if the release provides such a manifest in the expected 
 
 **Result: Not Implemented.**
 
-### SR-12 Data Retention and Controlled Deletion
+### SR-12 — Data Retention and Controlled Deletion
 
 **Objective:** Verify enforcement of data retention and controlled deletion policies for logs and records.
 
@@ -610,7 +610,7 @@ This is applicable only if the release provides such a manifest in the expected 
 
 **Result: Not Implemented.**
 
-### SR-13 Enterprise Log Source Authentication and Authorization
+### SR-13 — Enterprise Log Source Authentication and Authorization
 
 **Objective:** Verify authentication and authorization of enterprise log sources before accepting activity records.
 
@@ -622,7 +622,7 @@ This is applicable only if the release provides such a manifest in the expected 
 
 **Result: Not Implemented.**
 
-### SR-14 Incoming Log Validation
+### SR-14 — Incoming Log Validation
 
 **Objective:** Verify validation of incoming log data against predefined formats, schema constraints, and size limits.
 
@@ -634,7 +634,7 @@ This is applicable only if the release provides such a manifest in the expected 
 
 **Result: Not Implemented.**
 
-### SR-15 User Input Validation
+### SR-15 — User Input Validation
 
 **Objective:** Verify validation of user inputs against predefined formats, allowed values, and input rules.
 
@@ -681,7 +681,7 @@ For backend checks, capture the genuine request from an authorized test session;
 
 **Result: Pass.**
 
-### SR-16 Regular Backups and Data Recovery
+### SR-16 — Regular Backups and Data Recovery
 
 **Objective:** Verify regular database backups, secure backup storage, and data recovery.
 
@@ -693,7 +693,7 @@ For backend checks, capture the genuine request from an authorized test session;
 
 **Result: Not Implemented.**
 
-### SR-17 Real-Time Password Strength Assessment
+### SR-17 — Real-Time Password Strength Assessment
 
 **Objective:** Verify real-time password strength assessment and visual feedback.
 
@@ -715,7 +715,7 @@ The exact sample passwords are intentionally excluded. The strength indicator is
 
 **Result: Pass.**
 
-### SR-18 Password Policy Enforcement
+### SR-18 — Password Policy Enforcement
 
 **Objective:** Verify password policy enforcement, including length and complexity requirements.
 
